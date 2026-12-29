@@ -40,7 +40,14 @@ Available checks: `npm run build`, `npm run preview`.
 
 ### Configuration
 
-Configure the local backend environment based on the service initialization and configuration modules. Use a development MongoDB database, a unique local signing secret where JWT is used, and sandbox credentials for third-party integrations. Do not copy production credentials into the project or commit local `.env` files.
+Before starting the application, create local environment files from the checked-in placeholder templates (run from the repository root in Git Bash):
+
+```bash
+cp client/.env.example client/.env
+cp server/.env.example server/.env
+```
+
+On Windows PowerShell, use `Copy-Item` instead of `cp`. Fill the local files with your own development configuration. Set the equivalent environment variables in the deployment provider's environment/secret settings before deploying. Do not commit `.env` files or paste real credentials into documentation. Browser-exposed `VITE_` variables should contain public configuration only, never server secrets.
 
 ## Technology
 
